@@ -1,0 +1,274 @@
+/* =====================================================================
+   INVICTUS FIGHTER — DESIGN SYSTEM v1
+   Tokens → base → layout → components.
+   Every page style must use these tokens; no ad-hoc sizes or colours.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. TOKENS
+   --------------------------------------------------------------------- */
+:root{
+  /* 1.1 Colour — primitives (never use directly in components) */
+  --red-50:#FDEEED; --red-100:#FAD3CF; --red-600:#E3120B; --red-700:#B50E08;
+  --n-0:#FFFFFF; --n-25:#F7F7F4; --n-50:#EFEFEA; --n-100:#E4E4DE; --n-200:#D2D2CB;
+  --n-400:#9A9EA5; --n-500:#6F747C; --n-600:#555A63; --n-800:#22252B; --n-900:#16181C; --n-950:#0D0E11;
+  --green-600:#1E8A47; --green-300:#5FD98C;
+  /* belt palette — ONLY for rank / progress UI */
+  --belt-white:#F2F2EE; --belt-yellow:#F2C230; --belt-orange:#EE8B2D; --belt-green:#2F9A55;
+  --belt-blue:#2563B8; --belt-brown:#7B4B2A; --belt-black:#1A1C20;
+
+  /* 1.2 Colour — semantic (light theme, default) */
+  --bg:var(--n-25);          /* page background            */
+  --bg-alt:var(--n-50);      /* alternate section          */
+  --surface:var(--n-0);      /* cards, inputs              */
+  --surface-2:var(--n-50);   /* nested surfaces, tiles     */
+  --text:var(--n-950);       /* headings, primary text     */
+  --text-2:var(--n-600);     /* body copy, secondary       */
+  --text-3:var(--n-500);     /* captions, meta             */
+  --border:var(--n-100);
+  --border-strong:var(--n-200);
+  --accent:var(--red-600);   /* primary action, key highlight — use sparingly */
+  --accent-hover:var(--red-700);
+  --accent-soft:var(--red-50);
+  --on-accent:#FFFFFF;
+  --success:var(--green-600);
+  --invert-bg:var(--n-950);  /* hover fill of buttons      */
+  --invert-fg:#FFFFFF;
+
+  /* 1.3 Typography */
+  /* one family: Cairo (variable 400 → 1000) — weight does the hierarchy */
+  --font-poster:"Cairo", system-ui, sans-serif;   /* display & section titles · 900–1000 */
+  --font-display:"Cairo", system-ui, sans-serif;  /* card & small headings · 700–800     */
+  --font-body:"Cairo", system-ui, sans-serif;     /* everything else · 400–600           */
+  --font-num:"Cairo", system-ui, sans-serif;      /* numerals, prices, stats · 800       */
+  --fs-display:clamp(2.5rem, 1.2rem + 3.1vw, 4.4rem);     /* 40 → 70  hero title only  */
+  --fs-h1:clamp(2rem, 1.5rem + 1.6vw, 3.125rem);          /* 32 → 50  section titles   */
+  --fs-xl:clamp(1.75rem, 1.2rem + 1.45vw, 2.75rem);       /* 28 → 44  big card titles, key figures (always under h1) */
+  --fs-h2:clamp(1.5rem, 1.3rem + .65vw, 1.875rem);        /* 24 → 30  sub-sections     */
+  --fs-h3:clamp(1.1875rem, 1.12rem + .25vw, 1.375rem);    /* 19 → 22  card titles      */
+  --fs-h4:1.0625rem;                                       /* 17       small titles     */
+  --fs-lead:clamp(1.125rem, 1.06rem + .3vw, 1.3125rem);   /* 18 → 21  intro paragraphs */
+  --fs-body:1.0625rem;                                     /* 17  parents read on phones */
+  --fs-small:.9375rem;                                     /* 15                         */
+  --fs-caption:.875rem;                                    /* 14  labels, meta          */
+  --fs-micro:.75rem;                                       /* 12  chips, badges, tick labels — the floor */
+  --fs-statement:clamp(3rem, 1.9rem + 4.2vw, 6rem);       /* 48 → 96  closing CTA only */
+  --fs-quote:clamp(1.625rem, 1.25rem + 1.5vw, 2.75rem);   /* 26 → 44  editorial lines  */
+  --fs-num-xl:clamp(3rem, 2.4rem + 2vw, 4.25rem);         /* 48 → 68  statistics       */
+  --fs-num-l:clamp(2.5rem, 2.2rem + 1vw, 3.25rem);        /* 40 → 52  prices           */
+  --lh-display:1.22; --lh-heading:1.38; --lh-body:1.75; --lh-tight:1.3;
+  --fw-regular:400; --fw-medium:500; --fw-semibold:600; --fw-bold:700; --fw-heavy:800; --fw-black:900; --fw-ultra:1000;
+
+  /* 1.4 Spacing — 4px base */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px;
+  --sp-6:32px; --sp-7:48px; --sp-8:64px; --sp-9:96px; --sp-10:128px;
+  --section-y:clamp(48px, 2rem + 3.4vw, 92px);   /* vertical padding of every section */
+  --head-gap:clamp(24px, 1rem + 1.8vw, 44px);     /* section header → content        */
+  --sh-eyebrow:37px;                               /* eyebrow line + its gap above a section title */
+  --container:1360px;
+  --gutter:clamp(14px, 2.4vw, 28px);
+  --grid-gap:var(--sp-5);
+
+  /* 1.5 Shape & depth */
+  --r-xs:6px; --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:28px; --r-pill:999px;
+  /* the cinematic "frame": every full-bleed photo sits inset from the viewport */
+  --frame-in:clamp(8px, 1vw, 14px); --frame-r:clamp(18px, 2vw, 28px);
+  --shadow-sm:0 1px 2px rgba(13,14,17,.06), 0 2px 8px rgba(13,14,17,.04);
+  --shadow-md:0 16px 32px -16px rgba(13,14,17,.22);
+  --shadow-lg:0 32px 64px -28px rgba(13,14,17,.35);
+
+  /* 1.6 Icons */
+  --ic-sm:16px; --ic-md:20px; --ic-lg:24px; --ic-xl:28px; --ic-stroke:2; --ic-check:2.4;   /* checkmarks are drawn a touch heavier */
+  --tile-sm:40px; --tile-md:48px;
+
+  /* 1.7 Motion */
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-in-out:cubic-bezier(.7,0,.2,1);
+  --dur-fast:.2s; --dur-base:.45s; --dur-slow:.9s;
+
+  /* 1.8 Layers */
+  --z-header:100; --z-menu:90; --z-float:80; --z-toast:450; --z-modal:400; --z-preloader:500;
+  --header-h:72px;
+}
+
+/* dark theme — remaps semantic tokens; components adapt automatically */
+.theme-dark{
+  --bg:var(--n-950); --bg-alt:var(--n-900); --surface:var(--n-900); --surface-2:var(--n-800);
+  --text:#FFFFFF; --text-2:rgba(255,255,255,.7); --text-3:rgba(255,255,255,.5);
+  --border:rgba(255,255,255,.1); --border-strong:rgba(255,255,255,.2);
+  --accent-soft:rgba(227,18,11,.16); --success:var(--green-300);
+  --invert-bg:#FFFFFF; --invert-fg:var(--n-950);
+  background:var(--bg); color:var(--text);
+}
+/* accent theme — the single red block (final CTA) */
+.theme-accent{
+  --bg:var(--red-600); --text:#FFFFFF; --text-2:rgba(255,255,255,.88); --text-3:rgba(255,255,255,.7);
+  --border:rgba(255,255,255,.22); --border-strong:rgba(255,255,255,.45);
+  --accent:#FFFFFF; --accent-hover:#FFFFFF; --on-accent:var(--n-950);
+  --invert-bg:var(--n-950); --invert-fg:#FFFFFF;
+  background:var(--bg); color:var(--text);
+}
+
+/* ---------------------------------------------------------------------
+   2. BASE
+   --------------------------------------------------------------------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--text-2);font:var(--fw-regular) var(--fs-body)/var(--lh-body) var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+ul,ol,dl,dd,figure,blockquote{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4,p{margin:0}
+::selection{background:var(--red-600);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:var(--r-xs)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------------------------------------------------------------------
+   3. TYPOGRAPHY — 9 styles, nothing else
+   --------------------------------------------------------------------- */
+.t-statement{font:var(--fw-black) var(--fs-statement)/1.18 var(--font-poster);color:var(--text)}
+.t-display{font:var(--fw-black) var(--fs-display)/1.2 var(--font-poster);color:var(--text)}
+.t-quote{font:var(--fw-bold) var(--fs-quote)/1.6 var(--font-display);color:var(--text);text-wrap:pretty}
+.t-h1{font:var(--fw-black) var(--fs-h1)/1.24 var(--font-poster);color:var(--text);text-wrap:balance}
+/* red highlight block behind one key word (award-site "label" treatment) */
+.hl{position:relative;display:inline-block;padding:0 .16em;color:#fff;isolation:isolate}
+.hl::before{content:"";position:absolute;inset:.2em -.02em .1em;z-index:-1;background:var(--red-600);transform:rotate(-1.5deg);transform-origin:right center;border-radius:.08em}
+.theme-accent .hl::before{background:var(--n-950)}
+.t-h2{font:var(--fw-heavy) var(--fs-h2)/var(--lh-heading) var(--font-display);color:var(--text);text-wrap:balance}
+.t-h3{font:var(--fw-heavy) var(--fs-h3)/var(--lh-heading) var(--font-display);color:var(--text)}
+.t-h4{font:var(--fw-bold) var(--fs-h4)/1.5 var(--font-body);color:var(--text)}
+.t-lead{font-size:var(--fs-lead);font-weight:var(--fw-medium);line-height:1.75;color:var(--text-2);text-wrap:pretty}
+.t-body{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--text-2)}
+.t-small{font-size:var(--fs-small);line-height:1.65;color:var(--text-2)}
+.t-caption{font-size:var(--fs-caption);line-height:1.5;font-weight:var(--fw-semibold);color:var(--text-3)}
+.t-num{font-family:var(--font-num);font-weight:var(--fw-heavy);letter-spacing:0;direction:ltr;unicode-bidi:isolate;color:var(--text)}
+.accent{color:var(--accent)}
+.measure{max-width:46ch}
+
+/* ---------------------------------------------------------------------
+   4. LAYOUT
+   --------------------------------------------------------------------- */
+.container{width:100%;max-width:calc(var(--container) + var(--gutter) * 2);margin-inline:auto;padding-inline:var(--gutter)}
+.grid-12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gap)}
+.section{padding-block:var(--section-y);background:var(--bg)}
+.section--alt{--surface-2:var(--n-0);background:var(--bg-alt)}
+/* optical balance: where a section's edges show (a dark or tinted band) and it opens with an eyebrow over the title,
+   the eye reads the eyebrow line as empty space, so the bottom gets that much more and the title sits centred in the band */
+.section:is(.theme-dark,.section--alt):has(> .container > .sh:first-child){padding-bottom:calc(var(--section-y) + var(--sh-eyebrow))}
+/* film grain — dark surfaces only, adds depth */
+.grain{position:relative;isolation:isolate}
+.grain::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.stack-2>*+*{margin-top:var(--sp-2)}
+.stack-3>*+*{margin-top:var(--sp-3)}
+.stack-4>*+*{margin-top:var(--sp-4)}
+.stack-5>*+*{margin-top:var(--sp-5)}
+
+/* section header — the same pattern on every section */
+.sh{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--sp-8);align-items:end;margin-bottom:var(--head-gap)}
+.sh__main > * + *{margin-top:var(--sp-3)}
+.sh__aside > * + *{margin-top:var(--sp-4)}
+.sh--center{grid-template-columns:1fr;text-align:center;justify-items:center;max-width:720px;margin-inline:auto}
+.sh--stack{grid-template-columns:1fr}
+@media (max-width:900px){
+  .grid-12{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sh{grid-template-columns:1fr;row-gap:var(--sp-4)}
+}
+
+/* ---------------------------------------------------------------------
+   5. ICONS — 24px grid, 1.75 stroke, round caps, currentColor
+   --------------------------------------------------------------------- */
+.icon{width:var(--ic-md);height:var(--ic-md);flex:none;fill:none;stroke:currentColor;stroke-width:var(--ic-stroke);stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:8}
+.icon--sm{width:var(--ic-sm);height:var(--ic-sm)}
+.icon--lg{width:var(--ic-lg);height:var(--ic-lg)}
+.icon--fill{fill:currentColor;stroke:none}
+.icon-tile{display:inline-grid;place-items:center;flex:none;width:var(--tile-md);height:var(--tile-md);border-radius:var(--r-md);background:var(--surface-2);color:var(--text);transition:background var(--dur-base),color var(--dur-base)}
+.icon-tile--sm{width:var(--tile-sm);height:var(--tile-sm);border-radius:var(--r-sm)}
+.icon-tile--accent{background:var(--accent-soft);color:var(--accent)}
+.icon-tile.is-active{background:var(--accent);color:var(--on-accent)}
+
+/* ---------------------------------------------------------------------
+   6. COMPONENTS
+   --------------------------------------------------------------------- */
+/* eyebrow — section label. With data-n="01" it becomes an editorial index: 01  الأمان أولًا */
+.eyebrow{display:inline-flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--text)}
+.eyebrow::before{content:"";width:0;height:0;border-inline:5px solid transparent;border-top:7px solid var(--accent)}
+.eyebrow[data-n]::before{content:attr(data-n);width:auto;height:auto;border:0;font:var(--fw-black) var(--fs-caption)/1 var(--font-num);color:var(--accent)}
+
+/* ---------------------------------------------------------------------
+   ICON SYSTEM — "Invictus Edge"
+   · 24 grid · 2px stroke · square caps · mitred corners — drawn from the
+     same sharp, angular geometry as the logo's V.
+   · every icon carries ONE solid accent piece (.ac) in brand red —
+     usually the inverted triangle of the mark.
+   · inside content, icons sit on the brand tile (.ib): an ink square with
+     a red cut corner, like the tip of a belt.
+   --------------------------------------------------------------------- */
+.icon .ac{fill:var(--ac,var(--red-600));stroke:none}
+.ib{--ib-bg:var(--n-950);--ib-tip:var(--red-600);--ib-t:10px;position:relative;display:inline-grid;place-items:center;flex:none;width:48px;height:48px;border-radius:8px;background:linear-gradient(45deg,var(--ib-tip) 0 var(--ib-t),var(--ib-bg) var(--ib-t));color:#fff}
+.ib .icon{width:var(--ic-lg);height:var(--ic-lg)}
+.ib--sm{--ib-t:8px;width:40px;height:40px;border-radius:7px}
+.ib--sm .icon{width:var(--ic-md);height:var(--ic-md)}
+.ib--lg{--ib-t:12px;width:60px;height:60px;border-radius:10px}
+.ib--lg .icon{width:var(--ic-xl);height:var(--ic-xl)}
+.ib--red{--ib-bg:var(--red-600);--ib-tip:var(--n-950);--ac:var(--n-950)}
+.ib--glass,.theme-dark .ib:not(.ib--red){--ib-bg:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+/* tag — small static label */
+.tag{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 var(--sp-3);border-radius:var(--r-pill);font-size:var(--fs-caption);font-weight:var(--fw-semibold);background:var(--surface-2);color:var(--text)}
+.tag--accent{background:var(--accent);color:var(--on-accent)}
+.tag--soft{background:var(--accent-soft);color:var(--accent)}
+.tag--glass{background:rgba(13,14,17,.62);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+/* button — 3 sizes × 3 variants */
+.btn{--h:48px;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);height:var(--h);padding:0 var(--sp-5);border-radius:var(--r-pill);border:1.5px solid transparent;font-size:var(--fs-body);font-weight:var(--fw-semibold);line-height:1;white-space:nowrap;transition:color var(--dur-base) var(--ease-in-out),border-color var(--dur-base) var(--ease-in-out)}
+.btn::before{content:"";position:absolute;inset:-2px;z-index:-1;background:var(--invert-bg);transform:translateY(102%);transition:transform var(--dur-base) var(--ease-in-out)}
+.btn:hover::before{transform:none}
+.btn:hover{color:var(--invert-fg)}
+.btn--lg{--h:56px;padding:0 var(--sp-6)}
+.btn--sm{--h:40px;padding:0 var(--sp-4);font-size:var(--fs-small)}
+.btn--block{width:100%}
+.btn--primary{background:var(--accent);color:var(--on-accent)}
+.btn--secondary{background:transparent;border-color:var(--border-strong);color:var(--text)}
+.btn--secondary:hover{border-color:var(--invert-bg)}
+.btn--quiet{background:var(--surface-2);color:var(--text)}
+.btn--glass{--invert-bg:#fff;--invert-fg:var(--n-950);background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* arrow chip at the end of the main calls to action */
+.btn__ico{display:grid;place-items:center;flex:none;width:34px;height:34px;margin-inline-end:-14px;border-radius:50%;background:#fff;color:var(--red-600);transition:transform var(--dur-base) var(--ease-out)}
+.btn--sm .btn__ico{width:28px;height:28px;margin-inline-end:-8px}
+.btn__ico .icon{width:var(--ic-sm);height:var(--ic-sm)}
+.theme-accent .btn--primary .btn__ico{background:var(--red-600);color:#fff}
+.btn__t{position:relative;display:inline-block;overflow:hidden;line-height:1.6}
+.btn__t i{display:block;font-style:normal;transition:transform var(--dur-base) var(--ease-in-out)}
+.btn__t i+i{position:absolute;top:100%;inset-inline:0}
+/* one hover for every call to action: the fill rises from the bottom. No text roll, no arrow nudge, no magnet */
+
+/* chip — selectable filter */
+.chip{display:inline-flex;align-items:center;gap:var(--sp-2);height:40px;padding:0 var(--sp-4);border-radius:var(--r-pill);border:1.5px solid var(--border-strong);background:var(--surface);font-size:var(--fs-small);font-weight:var(--fw-semibold);color:var(--text-2);transition:background var(--dur-fast),color var(--dur-fast),border-color var(--dur-fast)}
+.chip:hover{color:var(--text);border-color:var(--text)}
+.chip[aria-pressed="true"],.chip[aria-checked="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+
+/* check list */
+.checks{display:grid;gap:var(--sp-2)}
+.checks li{display:flex;align-items:flex-start;gap:var(--sp-2);font-size:var(--fs-small);color:var(--text-2)}
+.checks .icon{width:var(--ic-sm);height:var(--ic-sm);margin-top:4px;color:var(--success);stroke-width:var(--ic-check)}
+.checks--inline{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5)}
+
+/* card */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-6)}
+
+/* text link */
+.link{display:inline-flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-small);font-weight:var(--fw-semibold);color:var(--text)}
+.link{position:relative}
+/* text links get the same move in text form: an underline drawn in at the same speed and curve */
+.link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform var(--dur-base) var(--ease-in-out)}
+.link:hover::after{transform:none}
+
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
