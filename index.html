@@ -325,7 +325,7 @@ body.is-loading{overflow:hidden;height:100vh}
    6. PROGRAMS — stacking cards + a sticky index that follows you
    ===================================================================== */
 .pgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--grid-gap);align-items:start}
-.pnav{grid-column:1/span 3;position:sticky;top:116px;display:grid;gap:6px}
+.pnav{grid-column:1/span 3;position:sticky;top:calc(var(--header-h) + 24px);display:grid;gap:6px}
 .pnav__lbl{margin-bottom:var(--sp-2);font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--text-3)}
 .pnav__wrap{position:relative;padding-inline-start:18px}
 .pnav__track{--pp:0;position:absolute;top:10px;bottom:10px;right:0;width:2px;border-radius:2px;background:var(--border)}
@@ -348,8 +348,11 @@ body.is-loading{overflow:hidden;height:100vh}
 .pnav__help b{font:var(--fw-heavy) var(--fs-h4)/1.4 var(--font-display)}
 .pnav__help p{font-size:var(--fs-caption);color:rgba(255,255,255,.65)}
 .pnav__help .btn{justify-self:start}
-.pstack{grid-column:4/span 9;display:grid;gap:var(--sp-6)}
-.pcard{--dim:0;position:sticky;top:calc(110px + var(--i) * 18px);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);height:min(640px,calc(100svh - 136px));padding:10px;border-radius:calc(var(--r-xl) + 6px);background:var(--surface);border:1px solid var(--border);box-shadow:0 -24px 60px -40px rgba(13,14,17,.4);transform-origin:50% 0;overflow:hidden;isolation:isolate}
+/* each card holds alone on screen for --dwell of scroll after it lands, before the next one starts sliding over it.
+   The gap is that hold plus the room the next card needs to stay below the fold (the card is min(640px, 100svh - 136px) tall) */
+.pstack{--dwell:38svh;grid-column:4/span 9;display:grid;gap:calc(var(--dwell) + max(62px, 100svh - 736px))}
+/* every card in the stack fits on screen: the height is measured from where the LAST card sticks (top + 3 steps), plus 20px air below */
+.pcard{--dim:0;--ptop:calc(var(--header-h) + 24px);--stk:14px;position:sticky;top:calc(var(--ptop) + var(--i) * var(--stk));display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);height:min(640px,calc(100svh - var(--ptop) - var(--stk) * 3 - 20px));padding:10px;border-radius:calc(var(--r-xl) + 6px);background:var(--surface);border:1px solid var(--border);box-shadow:0 -24px 60px -40px rgba(13,14,17,.4);transform-origin:50% 0;overflow:hidden;isolation:isolate}
 .pcard::after{content:"";position:absolute;inset:0;z-index:5;background:#0D0E11;opacity:var(--dim);pointer-events:none}
 .pcard.theme-dark{background:var(--n-950);border-color:var(--n-900)}
 .pcard.theme-accent{background:var(--red-600);border-color:var(--red-600)}
@@ -382,6 +385,18 @@ body.is-loading{overflow:hidden;height:100vh}
 
 .pcard.theme-accent .ib{--ib-tip:#fff}
 .pcard.theme-accent .type-card{background:var(--n-950)}
+/* short laptop screens: the same card, packed tighter, so the price and both buttons always show */
+@media (min-width:901px) and (max-height:820px){
+  .pcard__body{gap:var(--sp-2);padding-top:clamp(16px,1.6vw,22px)}
+  .pcard__title{font-size:var(--fs-h2)}
+  .pcard__pitch{font-size:var(--fs-small);line-height:1.6}
+  .pcard__list{gap:6px;margin-top:0;padding-top:var(--sp-3)}
+  .pcard__foot{flex-wrap:nowrap;padding:12px 12px 12px 16px}
+  .pcard__price b{font-size:var(--fs-h3)}
+  .pcard__acts{flex-wrap:nowrap}
+  .pcard__acts .btn{--h:42px;padding:0 var(--sp-4);font-size:var(--fs-small)}
+  .pcard__acts .btn__ico{width:28px;height:28px;margin-inline-end:-8px}
+}
 .type-card{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:var(--sp-3);background:var(--red-600);color:#fff}
 .type-card b{font:var(--fw-ultra) clamp(96px,11vw,170px)/.9 var(--font-num);direction:ltr;color:transparent;-webkit-text-stroke:2px #fff}
 .type-card span{font:var(--fw-heavy) var(--fs-small)/1 var(--font-num);letter-spacing:.45em}
@@ -2102,9 +2117,10 @@ body.is-loading{overflow:hidden;height:100vh}
   $$('[data-pick]').forEach(a => a.addEventListener('click', () => { st.prog = a.dataset.pick; renderBuilder(); }));
   const pcards = $$('.pcard'), pnavBtns = $$('#pnavList button');
   const setPnav = k => pnavBtns.forEach((b, j) => b.classList.toggle('on', j === k));
+  const stickAt = k => parseFloat(getComputedStyle(pcards[k]).top) || 96; // where card k sticks (CSS decides)
   pnavBtns.forEach((b, k) => b.addEventListener('click', () => {
     const stack = $('#plist'), h = pcards[0].offsetHeight, gap = parseFloat(getComputedStyle(stack).rowGap) || 32;
-    const y = stack.getBoundingClientRect().top + scrollY + k * (h + gap) - (110 + k * 18) + 2;
+    const y = stack.getBoundingClientRect().top + scrollY + k * (h + gap) - stickAt(k) + 2;
     lenis ? lenis.scrollTo(y, { duration: 1.2 }) : scrollTo({ top: y, behavior: 'smooth' });
     setPnav(k);
   }));
@@ -2688,11 +2704,22 @@ body.is-loading{overflow:hidden;height:100vh}
     /* PROGRAMS — each card settles back as the next one stacks on top; the index follows */
     mm.add('(min-width: 901px)', () => {
       pcards.slice(0, -1).forEach((c, i) => {
-        G.to(c, { scale: .94, '--dim': .42, ease: 'none', scrollTrigger: { trigger: pcards[i + 1], start: 'top bottom', end: () => 'top ' + (110 + (i + 1) * 18) + 'px', scrub: true, invalidateOnRefresh: true } });
+        G.to(c, { scale: .94, '--dim': .42, ease: 'none', scrollTrigger: { trigger: pcards[i + 1], start: 'top bottom', end: () => 'top ' + stickAt(i + 1) + 'px', scrub: true, invalidateOnRefresh: true } });
       });
       const tr = pcards.map((c, k) => ST.create({ trigger: c, start: 'top 62%', end: 'bottom 62%', onToggle: s => { if (s.isActive) setPnav(k); } }));
       tr.push(ST.create({ trigger: '#plist', start: 'top 62%', end: 'bottom 62%', onUpdate: s => $('#pnavTrack').style.setProperty('--pp', s.progress.toFixed(3)) }));
-      return () => tr.forEach(t => t.kill());
+      // if you stop while the next card is sliding in, settle onto the nearer one, so you never rest between two cards
+      const settle = () => {
+        if (!lenis || modal.classList.contains('on')) return;
+        const stack = $('#plist'), h = pcards[0].offsetHeight, gap = parseFloat(getComputedStyle(stack).rowGap) || 32;
+        const top = stack.getBoundingClientRect().top + scrollY, y = scrollY;
+        for (let k = 0; k < pcards.length - 1; k++) {
+          const T = stickAt(k + 1), landed = top + (k + 1) * (h + gap) - T, enters = landed - (innerHeight - T);
+          if (y > enters + 6 && y < landed - 6) { lenis.scrollTo(y - enters < landed - y ? enters : landed, { duration: .7 }); return; }
+        }
+      };
+      ST.addEventListener('scrollEnd', settle);
+      return () => { tr.forEach(t => t.kill()); ST.removeEventListener('scrollEnd', settle); };
     });
     pcards.forEach(c => { const img = c.querySelector('.pcard__media img'); if (img) G.fromTo(img, { scale: 1.16 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'top 25%', scrub: true } }); });
     G.from('.pnav button, .pnav__help', { x: 30, opacity: 0, duration: .8, stagger: .07, ease: 'expo.out', scrollTrigger: { trigger: '.pgrid', start: 'top 80%' } });
