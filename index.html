@@ -19,7 +19,8 @@
    ===================================================================== */
 [hidden]{display:none!important}
 body.is-loading{overflow:hidden;height:100vh}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.22em .04em .16em;margin:-.22em -.04em -.16em}
+/* each word rises out of its own mask; the mask leaves room below the line for Arabic descenders (the two dots of ي reach 0.49em under the baseline) */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.22em .04em .36em;margin:-.22em -.04em -.36em}
 .wi{display:inline-block}
 .ltr{direction:ltr;unicode-bidi:isolate}
 .logo-svg{display:block;overflow:visible}
@@ -2576,14 +2577,14 @@ body.is-loading{overflow:hidden;height:100vh}
 
   // the hero waits behind the loader: the wall pushed in, the inside hidden, the nav empty
   const preWords = splitWords($('#heroPre'));
-  G.set(heroWords, { yPercent: 115 });
+  G.set(heroWords, { yPercent: 145 });
   G.set('[data-hero]', { opacity: 0, y: 24 });
   G.set('#heroShade, #heroTrust', { opacity: 0 });
   G.set('.hero__media img', { scale: 1.4 });
   G.set('.ann__dot, .ann__line', { scale: 0 }); G.set('.ann__lbl', { opacity: 0, y: 8 });
   G.set('.hero__eyebrow, .hero__where, .hero__proof, .hero__acts', { opacity: 0, y: 14 });
   G.set('.hero__rule', { scaleX: 0 });
-  G.set(preWords, { yPercent: 115 });
+  G.set(preWords, { yPercent: 145 });
   G.set(hero.dot, { scale: 0, transformOrigin: '50% 50%' });
   G.set(hero.frame, { borderRadius: 0 }); // square while it is the page itself (a rounded clip leaves a hairline); it rounds into a frame as you enter
   G.set('.hdr__logo', { opacity: 0 });
@@ -2663,7 +2664,7 @@ body.is-loading{overflow:hidden;height:100vh}
       .fromTo(hero.frame, { borderRadius: 0 }, { borderRadius: () => Math.round(Math.min(28, Math.max(18, innerWidth * .02))), duration: .12, ease: 'none' }, .56)
       .fromTo('.hero__media img', { scale: 1.12 }, { scale: 1, duration: .82, ease: 'none' }, 0)
       .fromTo('#heroShade', { opacity: 0 }, { opacity: 1, duration: .16, ease: 'none' }, .66)
-      .fromTo(heroWords, { yPercent: 115 }, { yPercent: 0, duration: .14, stagger: .025, ease: 'power3.out' }, .72)
+      .fromTo(heroWords, { yPercent: 145 }, { yPercent: 0, duration: .14, stagger: .025, ease: 'power3.out' }, .72)
       .fromTo('#heroTrust', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .12, ease: 'power3.out' }, .8)
       .fromTo('[data-hero]', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .14, stagger: .025, ease: 'power3.out' }, .76)
       .fromTo('.ann__dot', { scale: 0 }, { scale: 1, duration: .06, stagger: .05, ease: 'back.out(2.4)' }, .84)
@@ -2674,7 +2675,7 @@ body.is-loading{overflow:hidden;height:100vh}
     $$('.nav a').forEach(a => { const s = $(a.getAttribute('href')); if (s) ST.create({ trigger: s, start: 'top 45%', end: 'bottom 45%', onToggle: x => a.classList.toggle('on', x.isActive) }); });
 
     /* headings rise word by word; red label blocks wipe in; copy fades up */
-    $$('[data-split]').forEach(h => G.from(splitWords(h), { yPercent: 115, duration: 1, stagger: .05, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } }));
+    $$('[data-split]').forEach(h => G.from(splitWords(h), { yPercent: 145, duration: 1, stagger: .05, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } }));
     ST.batch('.hl:not(.hero .hl):not([data-manual])', { start: 'top 82%', onEnter: els => els.forEach((h, i) => setTimeout(() => h.classList.add('is-in'), 350 + i * 120)) });
     G.set('[data-reveal]', { opacity: 0, y: 24 });
     ST.batch('[data-reveal]', { start: 'top 90%', onEnter: els => G.to(els, { opacity: 1, y: 0, duration: .9, stagger: .08, ease: 'expo.out' }) });
